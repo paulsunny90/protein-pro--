@@ -1,0 +1,198 @@
+@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes pulseSoft {
+
+    0%,
+    100% {
+      opacity: 1;
+    }
+
+    50% {
+      opacity: 0.7;
+    }
+  }
+
+  @keyframes float {
+
+    0%,
+    100% {
+      transform: translateY(0px);
+    }
+
+    50% {
+      transform: translateY(-15px);
+    }
+  }
+
+  @keyframes scaleIn {
+    from {
+      transform: scale(0.9);
+      opacity: 0;
+    }
+
+    to {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease-out forwards;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    opacity: 0;
+  }
+
+  .animate-pulse-soft {
+    animation: pulseSoft 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  .animate-float {
+    animation: float 4s ease-in-out infinite;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  @keyframes slideInRight {
+    from {
+      transform: translateX(100%);
+      opacity: 0;
+    }
+
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+
+  .animate-slide-in-right {
+    animation: slideInRight 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  body {
+    @apply antialiased bg-black text-slate-400 font-sans;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: 'Outfit', sans-serif;
+  }
+
+  /* Custom Dark Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-black;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-white/10 rounded-full hover:bg-[#a3e635]/50 transition-colors;
+  }
+
+  /* Global transition behavior */
+  * {
+    transition-property: background-color, border-color, color, fill, stroke, opacity, box-shadow, transform, filter;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 200ms;
+  }
+
+  /* Responsive container */
+  .container-max {
+    @apply max-w-7xl mx-auto px-4 sm:px-8 lg:px-12;
+  }
+
+  /* High-contrast typography with responsive scaling */
+  .display-font {
+    @apply font-black leading-[0.9] tracking-tighter uppercase italic text-4xl sm:text-6xl md:text-8xl lg:text-9xl;
+  }
+
+  /* Premium glassmorphism */
+  .glass {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_0_rgba(0,0,0,0.37)];
+  }
+
+  .glass-dark {
+    @apply bg-black/40 backdrop-blur-xl border border-white/5;
+  }
+
+  /* Card system */
+  .soft-card {
+    @apply bg-[#0d0d0d] rounded-[2rem] sm:rounded-[3rem] border border-white/5 shadow-2xl overflow-hidden;
+  }
+
+  .soft-card-hover {
+    @apply hover:border-[#a3e635]/20 hover:bg-[#111] hover:-translate-y-1 sm:hover:-translate-y-2 transition-all duration-500;
+  }
+
+  /* Responsive spacing */
+  .section-padding {
+    @apply py-16 sm:py-24 md:py-32;
+  }
+
+  /* Responsive text gradients */
+  .text-gradient-lime {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-white via-white to-[#a3e635];
+  }
+
+  /* Form elements reset */
+  input,
+  select,
+  textarea {
+    @apply bg-transparent outline-none focus:ring-0;
+  }
+
+  /* Selection color */
+  ::selection {
+    @apply bg-[#a3e635] text-black;
+  }
+}
+
+@layer utilities {
+  .text-neon {
+    text-shadow: 0 0 15px rgba(163, 230, 53, 0.3);
+  }
+
+  .bg-radial-gradient {
+    background: radial-gradient(circle at center, var(--tw-gradient-from), var(--tw-gradient-to));
+  }
+}
